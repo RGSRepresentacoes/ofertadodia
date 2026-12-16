@@ -1,299 +1,1255 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oferta Exclusiva | Visage D'or</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #d4af37; /* Dourado Visage */
-            --dark-bg: #0a0a0a;
-            --card-bg: #1a1a1a;
-            --text-white: #ffffff;
-            --discount-red: #e74c3c;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--dark-bg);
-            color: var(--text-white);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        header {
-            width: 100%;
-            padding: 20px;
-            text-align: center;
-            background: black;
-            border-bottom: 1px solid var(--primary-color);
-        }
-
-        .timer-box {
-            background: var(--discount-red);
-            width: 100%;
-            text-align: center;
-            padding: 10px 0;
-            font-weight: bold;
-            font-size: 0.9rem;
-        }
-
-        .container {
-            max-width: 1000px;
-            width: 90%;
-            padding: 40px 0;
-        }
-
-        .headline {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .headline h1 {
-            font-size: 2rem;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-
-        .offers-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .offer-card {
-            background: var(--card-bg);
-            border: 1px solid #333;
-            border-radius: 15px;
-            padding: 25px;
-            text-align: center;
-            transition: transform 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .offer-card.featured {
-            border: 2px solid var(--primary-color);
-            transform: scale(1.05);
-        }
-
-        .badge {
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--primary-color);
-            color: black;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.8rem;
-        }
-
-        .offer-title {
-            font-size: 1.2rem;
-            margin: 15px 0;
-            min-height: 50px;
-        }
-
-        .price-old {
-            text-decoration: line-through;
-            color: #888;
-            font-size: 1rem;
-        }
-
-        .price-new {
-            font-size: 2rem;
-            color: var(--primary-color);
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        .price-installment {
-            font-size: 0.9rem;
-            color: #ccc;
-            margin-bottom: 20px;
-        }
-
-        .btn-buy {
-            background: #27ae60;
-            color: white;
-            text-decoration: none;
-            padding: 15px;
-            border-radius: 8px;
-            font-weight: bold;
-            text-transform: uppercase;
-            transition: background 0.3s;
-        }
-
-        .btn-buy:hover {
-            background: #2ecc71;
-        }
-
-        footer {
-            margin-top: 50px;
-            padding: 20px;
-            font-size: 0.8rem;
-            color: #555;
-            text-align: center;
-        }
-
-        @media (max-width: 600px) {
-            .offer-card.featured { transform: scale(1); }
-            .headline h1 { font-size: 1.5rem; }
-        }
-        /* Estilo do Botão Flutuante e Rodapé de Contato */
-.whatsapp-float {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: #25d366;
-    color: #fff;
-    border-radius: 50px;
-    padding: 15px 25px;
-    font-weight: bold;
-    text-decoration: none;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    display: flex;
-    align-items: center;
-    z-index: 1000;
-    transition: transform 0.3s;
+<meta charset="UTF-8">
+<title>Biblioteca Mestre dos Prompts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d10;color:#eee;font-family:Arial,sans-serif}
+header{padding:25px;border-bottom:1px solid #333;position:sticky;top:0;background:#0b0d10ee;z-index:10}
+h1{color:#d4af37}
+input{width:100%;max-width:600px;padding:14px;border-radius:12px;background:#151515;border:1px solid #444;color:white}
+.abas{display:flex;gap:10px;margin-top:20px}
+.abas button,button{background:#d4af37;border:0;padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:bold}
+.grid{padding:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.card{background:#15181d;border:1px solid #ffffff15;border-radius:18px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#d4af37}
+.media{height:460px;background:#090909;display:flex;align-items:center;justify-content:center}
+.media img,.media video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.info{padding:16px}
+.tag{font-size:11px;color:#d4af37}
+p{color:#aaa;font-size:13px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.prompt{display:none;width:100%;height:180px;margin-top:15px;background:#000;color:white;padding:10px}
+h2{color:#c0aaaa;
+font-size:16px;
 }
-
-.whatsapp-float:hover {
-    transform: scale(1.1);
-    background-color: #128c7e;
-}
-
-.whatsapp-icon {
-    margin-right: 10px;
-    width: 25px;
-}
-
-.footer-contact {
-    background: #111;
-    padding: 30px 20px;
-    text-align: center;
-    border-top: 1px solid #333;
-    margin-top: 50px;
-}
-
-.footer-contact a {
-    color: var(--primary-color);
-    text-decoration: none;
-    font-weight: bold;
-}
-    </style>
+</style>
 </head>
 <body>
 
-    <div class="timer-box">
-        OFERTA POR TEMPO LIMITADO: <span id="timer">10:00</span>
-    </div>
+<header>
+<h1>📚 Biblioteca — Mestre dos Prompts</h1>
+<input id="busca" placeholder="Buscar prompt..." onkeyup="buscar()">
 
-    <header>
-        <img src="https://via.placeholder.com/180x50?text=SAVIORA+LOGO" alt="Saviora">
-    </header>
+<div class="abas">
+<button onclick="filtrar('todos')">Todos</button>
+<button onclick="filtrar('video')">🎬 Vídeos</button>
+<button onclick="filtrar('imagem')">🖼 Imagens</button>
+</div>
+</header>
 
-    <div class="container">
-        <div class="headline">
-            <p>Ilumine o seu presente e proteja o seu futuro com Visage D'or. Infundido com ácido tranexâmico e vitamina B5, este sérum de luxo não apenas clareia e firma a pele, mas também cria uma barreira protetora contra os danos futuros. Escolha a prevenção e sinta-se confiante a cada dia..</p>
-            <h1>Complete seu tratamento</h1>
-            <p>Escolha a melhor oferta para você e continue sua jornada de beleza.</p>
-        </div>
+<main class="grid">
 
-        <div class="offers-grid">
-            
-            <div class="offer-card featured">
-                <div class="badge">O MAIS VENDIDO</div>
-                <h3 class="offer-title">Kit Saviora Experience | Visage + Unique + Picotage + Exomage</h3>
-                <p class="price-old">R$ 649,00</p>
-                <p class="price-new">R$ 597,00</p>
-                <p class="price-installment">em até 12x no cartão</p>
-                <a href="https://b4.app/YvSke6T0" class="btn-buy">COMPRAR AGORA</a>
-            </div>
+<!-- ADICIONE VÍDEOS AQUI -->
 
-            <div class="offer-card">
-                <h3 class="offer-title">Saviora Experience | Visage D’or + Unique + Exomage</h3>
-                <p class="price-old">R$ 449,00</p>
-                <p class="price-new">R$ 399,00</p>
-                <p class="price-installment">em até 12x no cartão</p>
-                <a href="https://pv.b4you.com.br/api/product/c/sjKsyICQIQ/t5oXA7jT9I" class="btn-buy">COMPRAR AGORA</a>
-            </div>
 
-            <div class="offer-card">
-                <h3 class="offer-title">Picotage – Sérum Peeling Com Microspículas</h3>
-                <p class="price-old">R$ 299,00</p>
-                <p class="price-new">R$ 269,00</p>
-                <p class="price-installment">Ideal para renovação celular</p>
-                <a href="https://pv.b4you.com.br/api/product/c/czLGSSTfxg/t5oXA7jT9I" class="btn-buy">COMPRAR AGORA</a>
-            </div>
 
-            <div class="offer-card">
-                <div class="badge" style="background: #000; color: #fff; border: 1px solid #fff;">SUPER OFERTA</div>
-                <h3 class="offer-title">2 Visage</h3>
-                <p class="price-old">R$ 299,00</p>
-                <p class="price-new">R$ 199,00</p>
-                <p class="price-installment">Preço promocional de estoque</p>
-                <a href="https://pv.b4you.com.br/api/product/c/lX0LpPs7Jf/t5oXA7jT9I" class="btn-buy">COMPRAR AGORA</a>
-            </div>
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/1.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>PASSANDO A MAO NA ROUPA+ PISCADINHA</h2>
+<p>para melhor execução use o modo omine flash no flow</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">PROMPT:
+Vertical medium close-up shot, 50mm lens, eye-level framing with subtle handheld micro-movements. The subject begins looking upward before turning gaze directly to the camera. The subject raises both hands to mid-torso level, performs a brief downward adjusting motion, then lowers arms. Next, the subject brings both hands up to the sides of the head, sliding fingers backward through hair before lowering hands again. The subject then performs a quick torso twist to one side and swivels back center. Finally, the subject brings one hand up to stroke the side of the head, concluding with a wink toward the lens while holding the final frame.
 
-            <div class="offer-card">
-                <div class="badge" style="background: #000; color: #fff; border: 1px solid #fff;">SUPER OFERTA</div>
-                <h3 class="offer-title">2 Uniques</h3>
-                <p class="price-old">R$ 299,00</p>
-                <p class="price-new">R$ 199,00</p>
-                <p class="price-installment">Preço promocional de estoque</p>
-                <a href="https://pv.b4you.com.br/api/product/c/sxghacKpAh/t5oXA7jT9I" class="btn-buy">COMPRAR AGORA</a>
-            </div>
+SHOT LIST:
+1. [00:00–00:02] Static vertical shot; subject shifts gaze from looking upward-right to facing directly into the camera lens.
+2. [00:02–00:04] Camera holds frame; subject brings both hands up to mid-chest level, performs a quick downward positioning motion, and drops hands.
+3. [00:04–00:07] Static framing; subject raises both hands simultaneously to temples, sweeping fingers back around the head, then lowers arms.
+4. [00:07–00:09] Camera remains fixed; subject swivels upper body slightly to the right side and turns back to center.
+5. [00:09–00:11] Static shot; subject lifts left hand to stroke hair near the ear while winking directly at the camera.
 
-        </div>
-    </div>
-<a href="https://wa.me/5551996060702?text=Oi%20estou%20com%20duvidas%20sobre%20ofertas%20Sérum" class="whatsapp-float" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="whatsapp-icon" alt="WhatsApp">
-        Dúvidas? Fale Conosco
-    </a>
+NEGATIVE PROMPT: text overlays, watermarks, subtitle burn-in, cuts, quick pans, zooms, unnatural camera jitter, warping, extra limbs, morphing hands, robotic movement, flickering, frame skips</textarea>
+</div>
+</article>
 
-    <div class="footer-contact">
-        <p>Precisa de ajuda com seu pedido?</p>
-        <p>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="18" style="vertical-align: middle;"> 
-            <a href="https://wa.me/5551996060702?text=Oi%20estou%20com%20duvidas%20sobre%20ofertas%20sérum" target="_blank">
-                Clique aqui para falar no WhatsApp
-            </a>
-        </p>
-    </div>
-    <footer>
-        <p>&copy; 2026 Saviora Loja - Todos os direitos reservados.</p>
-        <p>Compra Segura e Entrega Garantida</p>
-    </footer>
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/2.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>MOVIMENTO +GIRADINHA</h2>
+<p>movimentos mostrando look</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">PROMPT:
+Vertical medium shot, 35mm lens framing at eye level. The camera begins stationary as the subject stands facing forward, lowering hands to their sides. The camera executes a slow, subtle push-in to tighten framing slightly. The subject performs a smooth, continuous 360-degree pivot turn in place, rotating away to reveal their back before returning to face front. Following the full spin, the camera holds static as the subject raises a hand to their upper chest and glides it downward across the torso centerline. The subject then brings their hand up to touch near the shoulder before settling back into a neutral front-facing stance.
 
-    <script>
-        // Script simples de contagem regressiva
-        function startTimer(duration, display) {
-            var timer = duration, minutes, seconds;
-            setInterval(function () {
-                minutes = parseInt(timer / 60, 10);
-                seconds = parseInt(timer % 60, 10);
-                minutes = minutes < 10 ? "0" + minutes : minutes;
-                seconds = seconds < 10 ? "0" + seconds : seconds;
-                display.textContent = minutes + ":" + seconds;
-                if (--timer < 0) { timer = duration; }
-            }, 1000);
-        }
-        window.onload = function () {
-            var tenMinutes = 60 * 10,
-            display = document.querySelector('#timer');
-            startTimer(tenMinutes, display);
-        };
-    </script>
+SHOT LIST:
+1. [00:00–00:02] Static medium shot; subject stands centered facing forward and lowers hands.
+2. [00:02–00:04] Camera slowly dollies forward into tighter medium framing while subject remains static.
+3. [00:04–00:06] Subject executes a full 360-degree pivot spin in place, turning away and back to front.
+4. [00:06–00:08] Camera holds static; subject places hand on upper chest and slides it down the torso.
+5. [00:08–00:10] Subject raises hand to shoulder level, adjusts near the neckline, and settles posture.
+
+NEGATIVE PROMPT: text overlays, subtitles, watermarks, camera shake, rapid zooming, jump cuts, morphing, extra limbs, floating objects, jerky motion, frame dropping</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/3.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>LOOK EM FRENTE AO ESPELHO</h2>
+<p>mostrando o look em frente ao espelho</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">PROMPT:
+Vertical 9:16 aspect ratio, medium-full shot on a 28mm lens from a mirror POV perspective. The handheld camera maintains a slight natural movement, starting with a slow push-in to a medium shot. The subject stands facing forward toward the lens, briefly bringing one hand to the center front line of their attire to adjust it before dropping the arm down. The subject then smoothly turns their torso 45 degrees to display a side profile, holds for a moment, and swivels back to face forward. To conclude, the subject lifts their hand to adjust their hair near the temple and forehead, smoothing it back before lowering the arm as the frame settles.
+
+SHOT LIST:
+1. [00:00–00:02] Medium-full framing with slow camera push-in as subject holds initial forward pose.
+2. [00:02–00:04] Handheld float; subject reaches hand to front center to make a brief garment adjustment.
+3. [00:04–00:06] Subject drops hand and rotates torso 45 degrees into a side profile pose.
+4. [00:06–00:08] Subject holds side angle briefly, then swivels back to face front center.
+5. [00:08–00:10] Subject raises hand to stroke and adjust hair near temple, lowering hand as clip ends.
+
+NEGATIVE PROMPT: text overlays, subtitles, watermarks, logo, zoom glitches, motion blur artifacts, morphing, extra limbs, distorted fingers, camera jump cuts</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/4.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>MOVIMENTO AO ESPELHO</h2>
+<p>para melhor resultado use no modo omine flash na opção de vídeo da flow</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">PROMPT:
+Vertical 9:16 aspect ratio, medium-full shot on a 28mm lens from a mirror POV perspective. The handheld camera maintains a slight natural movement, starting with a slow push-in to a medium shot. The subject stands facing forward toward the lens, briefly bringing one hand to the center front line of their attire to adjust it before dropping the arm down. The subject then smoothly turns their torso 45 degrees to display a side profile, holds for a moment, and swivels back to face forward. To conclude, the subject lifts their hand to adjust their hair near the temple and forehead, smoothing it back before lowering the arm as the frame settles.
+
+SHOT LIST:
+1. [00:00–00:02] Medium-full framing with slow camera push-in as subject holds initial forward pose.
+2. [00:02–00:04] Handheld float; subject reaches hand to front center to make a brief garment adjustment.
+3. [00:04–00:06] Subject drops hand and rotates torso 45 degrees into a side profile pose.
+4. [00:06–00:08] Subject holds side angle briefly, then swivels back to face front center.
+5. [00:08–00:10] Subject raises hand to stroke and adjust hair near temple, lowering hand as clip ends.
+
+NEGATIVE PROMPT: text overlays, subtitles, watermarks, logo, zoom glitches, motion blur artifacts, morphing, extra limbs, distorted fingers, camera jump cuts</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/5.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>TIRANDO TENIS DA CAIXA 1</h2>
+<p>use omine flash para melhor resultado</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">POV first-person view, ultra-realistic human hands opening a premium shoe box on a modern light-colored countertop.
+
+IMPORTANT — PRODUCT REFERENCE ACCURACY:
+Use the provided reference shoe image as the ABSOLUTE visual source of truth for the product.
+
+The shoe shown in the generated video MUST be an exact visual match to the reference image. Preserve the reference shoe’s ORIGINAL COLOR exactly as shown. Do NOT change, reinterpret, darken, lighten, warm up, cool down, recolor, or substitute the shoe’s color.
+
+The AI MUST NOT assume the shoe is brown, black, white, beige, or any other color. The color must be determined ONLY from the provided reference image.
+
+Preserve exactly as much as possible:
+
+Original shoe color
+Color variations and color blocking
+Material and texture
+Shape and silhouette
+Design and construction
+Stitching
+Sole color and design
+Toe shape
+Side profile
+Heel
+Laces, straps, buckles, or other elements if present
+Surface finish
+Patterns and details
+Overall proportions
+
+Do NOT add, remove, redesign, or replace any product feature that is not present in the reference.
+
+Inside the box is the SAME shoe shown in the reference image, carefully wrapped in white tissue paper. The hands slowly remove the tissue paper, gently pick up one shoe, and bring it closer to the camera.
+
+The hands naturally rotate the EXACT REFERENCE SHOE from different angles, showcasing its real color, material, texture, stitching, side profile, sole, toe box, and finish.
+
+The product must remain visually consistent throughout the entire video. The shoe’s color, material, design, and appearance must NOT change between frames or camera angles.
+
+Natural human hand movements only. Realistic finger interaction with the product.
+
+Soft natural daylight coming through large windows, luxury home interior background with shallow depth of field and cinematic focus. Smooth handheld camera movement. Authentic premium product showcase style. High-end e-commerce advertisement aesthetic.
+
+The shoe remains the center of attention throughout the entire video.
+
+CRITICAL COLOR LOCK:
+The shoe MUST retain the exact color visible in the reference image throughout the entire video. Reference-image color has absolute priority over any textual description. NEVER make the shoe brown unless the reference image itself is brown. NEVER automatically apply a generic leather color. NEVER change the color because of lighting, shadows, reflections, or cinematic grading.
+
+If the reference shoe has multiple colors, preserve the exact color placement and proportions shown in the reference.
+
+Ultra-realistic skin texture, realistic shadows, physically accurate materials, realistic product proportions, premium product photography look, clean and minimal environment.
+
+Requirements:
+Vertical 9:16
+Ultra realistic
+4K quality
+30 FPS
+Natural lighting
+POV perspective
+No talking
+No narration
+No subtitles
+No text
+No logos added
+No icons
+No watermarks
+Only hand movements and product presentation
+Smooth and realistic motion
+Focus on product details
+High-end TikTok Shop style showcase
+Duration 8–12 seconds
+Natural speed
+No slow motion
+No fast motion
+No product deformation
+No color changes
+No design changes
+No material changes
+No random accessories
+No invented product details</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/6.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>DIVULGANDO BRINQUEDO</h2>
+<p>sempre coloque a imagem do seu brinquedo já editado no estilo pop e depois o pronto abaixo e o vídeo vai ser gerado assim como você está vendo</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">UNIVERSAL POV VIDEO PROMPT — VEO 3 STYLE
+Create a highly realistic 9:16 vertical POV video, as if recorded naturally by a real
+person using a phone.
+The camera represents the viewer’s eyes (POV) at all times.
+Preserve product accuracy, environment, lighting direction, and scale, allowing only
+natural human motion. ⸻
+POV CAMERA & MOTION
+• First-person point of view only.
+• Natural handheld movement with subtle micro-shakes and breathing rhythm.
+• Small adjustments in framing, like a real person repositioning the phone or hands.
+• No cinematic moves, no dramatic angles, no artificial stabilization. ⸻
+REALISM & VISUAL QUALITY
+• Natural lighting with realistic shadows and reflections.
+• Accurate textures: skin, hands, fabric, materials, surfaces.
+• Correct product proportions, weight, and interaction physics.
+• Clean image, realistic depth of field, no filters, no cinematic effects. ⸻
+HANDS & INTERACTION
+• Real human hands visible when interacting with the product.
+• Movements feel intentional but casual: picking up, adjusting, testing, showing.
+• Grip pressure, speed, and motion adapt naturally to the product type.
+• No exaggerated gestures, no perfect choreography.BEHAVIOR & FEELING
+• The scene feels like a real moment, not a presentation.• Calm, confident, slightly curious energy.
+• Small pauses, minor imperfections, natural timing.
+• Interaction adapts automatically to the product (testing, using, observing, comparing). ⸻
+OPTIONAL SPEECH (Portuguese only, if used)
+• Casual, spontaneous, conversational.
+• Sounds like someone talking to themselves or to a close friend.
+• Natural pauses, soft reactions, light enthusiasm.
+• Never scripted, never salesy.
+Example:
+“👉EU NAO ACREDITO QUE RU PAGUEI SÓ ISSO NESSE KIT PATRULHA CANINA MEU FILHO ADOROU 
+👈⸻
+GENERAL RULES
+• POV only. Never show the person’s face.
+• No acting. No influencer behavior.
+• No ad feeling.</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/7.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>CENA 2- INFLUENCER JÁ VESTIDA COM O MESMO PRODUTO NO CORPO E MOSTRANDO</h2>
+<p>Nessa cena adicione a imagem do seu mesmo Produto da cena 1 + sua modelo e depois use opção Omine flash frames ou elementos e cole o prompt</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">FINAL SCENE — MANDATORY INFLUENCER REFERENCE:
+
+THIS IS EXTREMELY IMPORTANT:
+
+The person shown in the final scene MUST BE THE EXACT FEMALE INFLUENCER FROM THE INFLUENCER REFERENCE IMAGE PROVIDED BY THE USER.
+
+DO NOT CREATE A NEW INFLUENCER.
+DO NOT GENERATE A DIFFERENT WOMAN.
+DO NOT USE A RANDOM MODEL.
+DO NOT REPLACE THE REFERENCE PERSON.
+DO NOT INVENT A NEW FACE.
+
+The INFLUENCER REFERENCE IMAGE is the ONLY reference for the person in this final scene.
+
+Use the exact influencer from the reference image, preserving her recognizable face, facial features, hairstyle, hair color, skin tone, body shape, proportions and overall appearance.
+
+FINAL PRODUCT ACTION:
+
+Show THIS EXACT INFLUENCER wearing the EXACT T-SHIRT from the PRODUCT REFERENCE IMAGE.
+
+The T-SHIRT must be physically worn ON HER BODY.
+
+The camera must clearly show the influencer wearing the finished T-shirt as a real fashion/e-commerce product demonstration.
+
+The T-shirt must remain EXACTLY faithful to the PRODUCT REFERENCE IMAGE:
+
+* exact color
+* exact fabric appearance
+* exact design
+* exact print or graphics
+* exact collar
+* exact sleeves
+* exact proportions
+* exact visible details
+
+Do NOT redesign the T-shirt.
+Do NOT change its color.
+Do NOT change the print.
+Do NOT create another T-shirt.
+
+The influencer must actually WEAR the T-shirt. It must fit naturally around her shoulders, torso and arms, with realistic fabric folds, wrinkles, shadows and contact with her body.
+
+IMPORTANT VISUAL PRIORITY:
+
+PERSON = INFLUENCER REFERENCE IMAGE.
+
+CLOTHING = PRODUCT REFERENCE IMAGE.
+
+Combine these TWO references in the final shot:
+the exact woman from the influencer reference + the exact T-shirt from the product reference.
+
+The final result must look like the SAME influencer from the reference image has just put on and is modeling the SAME T-shirt from the product reference.
+
+Do not generate a new model to wear the shirt.
+
+FINAL CAMERA:
+
+Show the influencer standing naturally and confidently, wearing the T-shirt.
+
+Start with a medium shot and make a smooth cinematic camera movement toward her, clearly revealing the T-shirt on her body.
+
+The T-shirt must remain the visual focus while the influencer’s identity remains faithful to the reference image.
+
+Ultra-realistic.
+Photorealistic.
+Natural human proportions.
+Realistic skin.
+Realistic fabric physics.
+Natural folds and shadows.
+Premium fashion commercial.
+Professional e-commerce advertisement.
+Cinematic lighting.
+4K quality.</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/8.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>MOSTRANDO BLSUINHA DE PERTO</h2>
+<p>use a opção omine flash para melhores resultados</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">Create an ultra-realistic 8-second silent female fashion video by animating only the provided reference image.
+
+CORE ACTION:
+The woman NEVER becomes static.
+
+For the entire 8 seconds, she continuously interacts with the exact clothing she is already wearing, naturally showcasing the garment, fabric, texture, fit, drape, and existing construction details.
+
+Her hands remain naturally active throughout the sequence.
+
+FACE:
+Her face must NEVER appear at any moment.
+
+Keep the framing below the face throughout the entire video.
+
+Do not tilt upward.
+Do not reframe upward.
+Do not reveal the face.
+
+The clothing, fabric, hands, and garment details are the absolute visual focus.
+
+0–2 SECONDS:
+Begin the clothing interaction immediately.
+
+One hand performs a smooth short stroke across a clearly visible section of the garment while the other hand makes a small natural adjustment to the fabric.
+
+Keep both actions fluid and connected.
+
+At the same time, she makes a subtle natural weight shift with relaxed knees and gentle body movement.
+
+No static starting pose.
+
+2–4 SECONDS:
+She immediately changes the interaction.
+
+Her fingers lightly grip a small visible section of the garment fabric and gently pull it a few centimeters outward to show the material behavior, thickness, flexibility, and drape.
+
+She releases it naturally and allows the fabric to recover.
+
+Without pausing, the hand immediately moves to another clearly visible section of the garment.
+
+4–6 SECONDS:
+She continues presenting the clothing with active hand movement.
+
+Use a natural continuous sequence:
+
+smooth fabric → adjust garment → lightly grip fabric → show material → release → reposition hand.
+
+She also makes a small natural change in body angle and transfers her weight from one leg to the other.
+
+Keep the movement subtle so the garment remains the visual priority.
+
+6–8 SECONDS:
+Continue interacting with the garment without stopping.
+
+One hand performs another short smoothing motion while the other briefly holds or adjusts a clearly visible section of fabric.
+
+Finish with a final fluid hand movement across the garment that clearly showcases the real fabric surface and existing details.
+
+She must STILL be moving and interacting with the clothing in the final frame.
+
+Do not finish with a frozen pose.
+
+CONTINUOUS MOTION:
+There must always be visible natural activity.
+
+She is always doing at least one of the following:
+
+smoothing the garment,
+adjusting the fabric,
+lightly gripping the material,
+releasing it,
+repositioning her fingers,
+changing her weight distribution,
+or making a small body-angle adjustment.
+
+No long pauses.
+No static posing.
+No frozen moments.
+No repetitive mechanical gestures.
+
+GARMENT DETAIL:
+Show only details that genuinely exist in the reference image.
+
+Emphasize the real fabric surface, texture, thickness, drape, folds, seams, edges, stitching, fit, and existing construction details.
+
+Do not invent garment details.
+
+Do not add new seams, pockets, buttons, zippers, straps, sleeves, collars, logos, prints, or accessories.
+
+FABRIC PHYSICS:
+Maintain realistic hand-to-fabric contact.
+
+Show natural finger pressure, palm friction, fabric compression, folds, tension, gravity, and recovery.
+
+The fabric responds naturally to every hand movement.
+
+No floating fabric.
+No excessive stretching.
+No permanent deformation.
+No clothing transformation.
+
+BODY LANGUAGE:
+Keep the movement elegant, natural, active, and product-focused.
+
+Use subtle breathing, relaxed shoulders, natural elbows and wrists, relaxed knees, small weight transfers, and realistic balance corrections.
+
+The body supports the garment demonstration without becoming the visual focus.
+
+CAMERA:
+Vertical 9:16.
+One continuous 8-second shot.
+Stable camera.
+
+No zoom.
+No aggressive camera movement.
+No cuts.
+No transitions.
+No sudden reframing.
+No upward reframing that reveals the face.
+
+REFERENCE PRESERVATION:
+Preserve exactly the same person, body proportions, skin tone, hair, clothing, accessories, environment, background, lighting, shadows, colors, camera angle, framing, and original visual composition.
+
+Preserve the EXACT garment from the reference:
+same design,
+same color,
+same fabric,
+same texture,
+same fit,
+same proportions,
+same length,
+same silhouette,
+same existing seams,
+same existing details.
+
+Animate only the existing reference image.
+
+Do not recreate the scene.
+Do not redesign the clothing.
+Do not replace the environment.
+Do not add new objects.
+
+REALISM:
+Ultra-realistic human biomechanics.
+Natural continuous movement.
+Realistic hand anatomy.
+Five fingers per hand.
+Realistic finger coordination.
+Realistic fabric physics.
+Natural imperfect human timing.
+
+No robotic movement.
+No static posing.
+No body morphing.
+No clothing redesign.
+No distorted hands.
+No extra fingers.
+No duplicated limbs.
+No background transformation.
+No visual effects.
+No text.
+No subtitles.
+No added logos.
+No UI elements.
+
+No talking. No dialogue. No speech. No whispering. No singing. No lip-sync. No mouthing words. No speech-like lip movement. The mouth remains naturally relaxed except for the requested silent expression.
+
+FINAL RESULT:
+An ultra-realistic continuous 8-second garment presentation where the woman NEVER becomes static and her face NEVER appears.
+
+From the first frame to the final frame, she continuously uses her hands and subtle natural body movement to showcase the exact clothing she is wearing, emphasizing the real fabric, texture, drape, fit, folds, seams, and existing details.
+
+The clothing remains the absolute visual focus throughout the entire video.</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/9.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>Passar mão + vira de lado</h2>
+<p>flow</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">Animate a REAL person in a natural mirror selfie video. Duration: 8 seconds.
+
+She starts standing still at a comfortable distance from the mirror. Do NOT make her walk forward at the start.
+
+From the beginning, the phone is held naturally in one hand, mirror-selfie style, slightly angled toward the outfit, not fully centered on the face.
+
+0-2s: She slowly slides her free hand over the fabric of the outfit in a soft, feminine, natural way — first passing over the upper front of the outfit, touching gently and showing the material. Movement is slow and elegant, not rushed.
+
+2-3.5s: After this first touch on the fabric, she moves just slightly closer to the mirror in a natural way — a small forward approach, not a big step.
+
+3.5-6s: Once closer, she continues gently sliding her free hand over the outfit, especially over the belly and front, smoothly showing texture, fit and material.
+
+6-8s: She slowly turns to the side, letting the outfit's silhouette show from the new angle, and settles into the side pose as the final beat of the clip.</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/10.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>FRENTE + DETALHE REALISTA + CTA</h2>
+<p>Use para 10 segundos flow</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">Animate a REAL person presenting the outfit in a natural mirror selfie fashion video.
+
+She starts at a comfortable distance from the mirror.
+
+From the beginning, the phone is slightly lifted and angled more toward the outfit details, not fully centered on the face.
+
+She slowly walks toward the mirror with relaxed feminine posture, smooth body sway and realistic timing. Pacing must feel slower and intentional.
+
+As she gets closer, the phone moves closer to the mirror, creating a close-up frame focused on outfit texture and upper-body details.
+
+Near the mirror, she softly turns slightly sideways to show the outfit silhouette naturally.
+
+She stays close briefly instead of walking back immediately.
+
+While close, the free hand slowly slides across the fabric and interacts with the outfit.
+
+If the outfit has zipper, buttons, collar, lapel, open fabric or adjustable details, the hand softly opens, adjusts or closes that area.
+
+Possible motions:
+lightly open/close fabric, touch zipper area, slide fingers across texture, subtle pull and release, showcase collar or sleeve.
+
+At one moment, the phone moves very close to the mirror and slightly above the outfit angle, creating a product close-up focused on texture and material.
+
+Interaction must be delicate and realistic.
+No exaggerated pulling.
+No rushed motion.
+No repetitive movement.
+
+FACIAL EXPRESSION:
+Soft feminine expression during the whole video.
+Subtle natural smiles while approaching, showcasing and stepping back.
+Relaxed eyes.
+No serious or emotionless face.
+
+After showcasing, she slowly moves slightly backward with relaxed body flow and soft hip sway.
+
+At the final moment:
+the subject softly points downward with one finger while slightly tilting the head sideways in a friendly feminine way, maintaining a warm natural smile and relaxed posture.
+
+GENERAL:
+Natural fluid movement.
+Relaxed shoulders.
+Soft feminine posture.
+No stiff or robotic motion.
+
+CAMERA:
+Mirror selfie style.
+Subtle handheld movement.
+Natural close-up framing.
+No zoom.
+No reframe.
+
+REALISM:
+Preserve identity, skin texture, hair movement and fabric behavior.
+No beauty filter.
+No smoothing.
+No stylization.
+
+RESTRICTIONS:
+No talking.
+No text.
+No UI.
+No exaggerated movement.
+No robotic timing.
+</textarea>
+</div>
+</article>
+
+
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/11.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>LADO + CTA + FRENTE + CABELO</h2>
+<p>flow</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">{
+"animation_style": "ultra_realistic_mirror_selfie_slow_motion_sequence",
+"camera": {
+"mirror_selfie_style": true,
+"phone_in_hand": true,
+"phone_hand": "right_hand",
+"handheld_micro_movement": true,
+"no_zoom": true,
+"no_reframe": true,
+"fixed_mirror_framing": true
+},
+"motion_timing": {
+"duration": "10_seconds",
+"tempo": "slow_natural",
+"continuous_motion": true,
+"no_cuts": true
+},
+"sequence": [
+{
+"action": "start_pose",
+"pose": "front_facing_mirror_selfie",
+"duration": "brief",
+"details": "ultra-realistic model standing naturally in front of the mirror, holding the phone in the right hand, relaxed feminine posture, calm expression, soft body stance, natural breathing and subtle micro-movements"
+},
+{
+"action": "slow_side_turn",
+"angle": "30_to_45_degrees",
+"speed": "smooth_natural",
+"details": "she slowly turns slightly to the side with relaxed shoulders, soft hip movement, and a natural feminine pose, without fully rotating the body"
+},
+{
+"action": "return_front",
+"speed": "smooth_natural",
+"details": "she gently turns back to a front-facing position toward the mirror, maintaining a soft, elegant expression"
+},
+{
+"action": "point_down",
+"hand": "left_hand",
+"speed": "natural",
+"details": "while continuing to hold the phone in the right hand, she naturally points downward with the left hand in a soft, subtle, feminine way, without exaggeration"
+},
+{
+"action": "step_closer_to_mirror",
+"steps": "1_small_natural_step",
+"speed": "slow_smooth",
+"details": "she takes a small step closer to the mirror, keeping a relaxed posture and natural body flow"
+},
+{
+"action": "hair_touch",
+"hand": "left_hand",
+"speed": "slow_elegant",
+"details": "the left hand softly moves up and gently passes through the hair, tucking the hair behind the ear in a natural and delicate way"
+},
+{
+"action": "final_pose",
+"duration": "brief",
+"details": "she holds a soft final mirror selfie pose close to the mirror, with relaxed shoulders, a subtle soft smile, calm eyes, and natural feminine presence"
+}
+],
+"body": {
+"posture": "relaxed_confident",
+"hips": "soft_natural_curve",
+"shoulders": "relaxed",
+"movement": "continuous_micro_motion",
+"no_stiff_pose": true,
+"no_robotic_body_language": true
+},
+"face": {
+"expression": "soft_feminine",
+"smile": "subtle_natural",
+"eyes": "relaxed",
+"no_frozen_expression": true
+},
+"hand_rules": {
+"right_hand_must_hold_phone_entire_time": true,
+"left_hand_used_for_gesture_and_hair_touch": true,
+"no_hand_swap": true,
+"no_extra_fingers": true,
+"no_missing_fingers": true,
+"no_deformed_hands": true,
+"no_bugged_hand_motion": true
+},
+"rules": {
+"no_360": true,
+"no_spin": true,
+"no_fast_turn": true,
+"no_exaggeration": true,
+"no_dancing": true,
+"no_random_pose_change": true,
+"no_camera_glitch": true
+},
+"realism": {
+"preserve_identity": true,
+"natural_hair_physics": true,
+"natural_body_flow": true,
+"natural_fabric_physics": true,
+"ultra_realistic_skin_texture": true
+},
+"final": "an ultra-realistic 10-second mirror selfie video where the model starts front-facing, slowly turns slightly to the side, returns to front-facing, points downward with the left hand, steps closer to the mirror, gently tucks her hair behind her ear, and ends in a soft natural feminine pose"
+}
+</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/12.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>GANCHO ALÇA</h2>
+<p>flow, influencer meche na alça da roupa</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">Animate the subject as a REAL person presenting the outfit in a natural POV-style fashion video.
+
+START OF ANIMATION:
+The subject starts standing naturally at a comfortable distance from the camera.
+She calmly takes two small natural steps forward toward the camera with relaxed posture and subtle body sway.
+While approaching closer, she softly looks toward the phone camera and forms a warm natural smile.
+Then she gently lifts one shoulder strap of the outfit outward slightly using her free hand, creating a soft realistic fabric stretch.
+She briefly releases it naturally.
+Right after, she gently pulls the other shoulder strap outward the same way with a soft playful feminine smile.
+Both strap pulls must feel delicate, subtle and realistic.
+No exaggerated stretching.
+No aggressive movement.
+Natural fabric behavior only.
+
+After the second strap adjustment:
+the subject softly smiles again while still looking toward the phone camera.
+Then the subject naturally steps back again to a comfortable distance from the camera while maintaining relaxed body flow.
+As she returns backward:
+one hand gradually moves to the waist naturally.
+At the final position:
+the subject slightly shifts her hip,
+raises one leg softly forward with a feminine relaxed pose,
+keeps one hand on the waist,
+and gives a warm natural smile.
+
+GENERAL MOTION:
+Natural fluid movement.
+Continuous body micro-adjustments.
+Relaxed shoulders.
+Gentle hip sway.
+Real human timing.
+No stiff motion.
+
+FACIAL EXPRESSION:
+Soft neutral expression most of the time.
+Brief natural smiles appear occasionally.
+No frozen smile.
+No exaggerated facial tension.
+
+BODY LANGUAGE:
+Natural posture.
+Subtle feminine energy.
+No dancing.
+No exaggerated influencer posing.
+
+CAMERA:
+POV casual phone recording.
+Very subtle handheld micro-movement.
+No zoom.
+No camera shake.
+Chest-height perspective.
+
+REALISM:
+Preserve original identity.
+Natural skin texture.
+Natural hair movement.
+Natural fabric physics.
+No beauty filters.
+No smoothing.
+No stylization.
+
+RESTRICTIONS:
+No talking.
+No text.
+No UI.
+No effects.
+No exaggerated movement.
+No robotic motion.
+
+FINAL RESULT:
+A hyper-realistic casual fashion selfie video with natural forward movement, soft strap-adjustment gestures, warm smiling, realistic feminine body flow and natural relaxed posing.</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/13.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>PASSAR A MÃO + APROXIMAR + LADO + CTA</h2>
+<p>flow</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">Create a realistic 8-second mirror selfie fashion video.
+
+The model stands in front of the mirror at a comfortable distance, holding the phone in the RIGHT hand. Framing focuses on the outfit more than the face.
+
+The animation must feel calm, smooth and natural — soft feminine pacing, no rushed movements, using the full 8 seconds.
+
+0-2s: She softly slides her free LEFT hand over the outfit, lightly touching the fabric to show the material. Movement is delicate and slow, not exaggerated.
+
+2-4s: She naturally moves a little closer to the mirror, without rushing, phone steady in the right hand, angled toward the outfit details.
+
+4-6s: While closer, she continues softly touching the outfit with the LEFT hand, gently sliding over the fabric and lightly holding a small area of the clothing to show texture and fit. No strong pulling.
+
+6-8s: She slowly turns slightly to the side to show the silhouette, then gives a soft, confident smile toward the mirror/camera as a natural closing gesture (CTA moment — subtle pause on the outfit, inviting the viewer to look closer).</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/14.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>Mostrar as peças</h2>
+<p>Apresenta as peças do look.</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">Create a realistic overhead product showcase video using the provided image as the main reference. Keep the camera completely fixed in a top-down position at all times. Preserve the same carpet background, lighting, framing, clothing arrangement, feminine hands, white nails, and bracelets.
+The hands should interact with only one clothing piece at a time. Choose two pieces only from the arrangement. First, the hands gently pick up one piece from its place on the bed/carpet, lift it closer to the camera to show the details clearly, softly stretch or pull the fabric a little to demonstrate the material, hold it for a brief moment, and then place it back neatly in the exact same original position.
+After that, the hands move to a second clothing piece and repeat the same action: pick up only that one piece, bring it closer to the camera, show the details, gently stretch the fabric a little, hold briefly, and then place it back in the same exact place.
+The movements should look elegant, smooth, controlled, and natural. The camera must remain still the whole time. The other clothing pieces that are not being handled must remain in place and should not move.
+No camera movement, no zoom, no cuts, no transitions, no changing arrangement, no picking up two pieces at the same time, no extra products, no distorted hands, and no deformed fabric.</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/15.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>Jogar roupa</h2>
+<p>Altere o nome do produto que esta em maiusculo</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">ESPECÍFICO (descreva a roupa)
+Crie um vídeo realista de produto com a câmera totalmente fixa em uma visão superior (top-down). Mantenha a câmera perfeitamente imóvel durante toda a cena. Preserve exatamente o mesmo fundo, iluminação, enquadramento e sombras naturais.
+As mãos pegam delicadamente o SHORTS PRETO e a retiram completamente para fora do campo de visão da câmera, depois as mãos pegam delicadamente a BLUSA PRETA  e também a retiram completamente para fora do campo de visão.
+Em seguida as mãos pegam delicadamente o SHORTS MARROM e também a retiram completamente para fora do campo de visão e por último as mãos pegam delicadamente a BLUSA BRANCA e também a retiram completamente para fora do campo de visão.
+Após um breve momento, as mãos colocam as peças de roupa de volta exatamente em sua posição original, recriando exatamente a mesma disposição inicial das peças.
+Todos os movimentos devem ser lentos, suaves e extremamente naturais, como se uma pessoa estivesse organizando as roupas. Não altere o ângulo da câmera, o enquadramento, a iluminação ou o fundo. Não faça movimentos de câmera, zoom, cortes ou transições.
+PADRÃO
+Crie um vídeo realista de produto com a câmera totalmente fixa em uma visão superior (top-down). Mantenha a câmera perfeitamente imóvel durante toda a cena. Preserve exatamente o mesmo fundo, iluminação, enquadramento e sombras naturais.
+As mãos pegam delicadamente cada peça de roupa e a retiram completamente para fora do campo de visão da câmera.
+Após um breve momento, as mãos colocam as peças de roupas exatamente em sua posição original. Em seguida, recriando exatamente a mesma disposição inicial das peças.
+Todos os movimentos devem ser lentos, suaves e extremamente naturais, como se uma pessoa estivesse organizando as roupas. Não altere o ângulo da câmera, o enquadramento, a iluminação ou o fundo. 
+Não faça movimentos de câmera, zoom, cortes ou transições.</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/16.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>No Face-Esticar passa mão</h2>
+<p>Para Kling</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">Create an ultra-realistic 10-second vertical 9:16 smartphone POV fashion video using the reference image as the exact starting frame.
+
+ABSOLUTE PRESERVATION:
+Keep the same model, body proportions, outfit, fabric, colors, seams, accessories, footwear, lighting and bedroom. Never change the product or reveal the face.
+
+CAMERA:
+High-angle downward smartphone POV. The model holds the phone with one hand throughout. Natural handheld movement caused by walking only. No zoom or artificial camera motion.
+
+ACTION — EXACTLY 10 SECONDS:
+
+0–2s — WALKING + FIRST PULL:
+The model is ALREADY WALKING FORWARD when the video starts. No initial pause or standing pose. While taking real forward steps, she gently pinches the upper side of her garment with her free hand and pulls the fabric slightly outward, then slowly releases it. The pull must be clearly visible but delicate.
+
+2–4s — SECOND PULL + RUNWAY WALK:
+She CONTINUES WALKING FORWARD, taking natural, elegant runway-style steps. Without stopping, she repeats one gentle outward fabric pull on the upper garment and releases it naturally. The fabric returns to its original shape.
+
+4–6s — CONTINUOUS WALKING:
+She keeps walking forward confidently, completing natural visible steps. Her free hand slowly slides downward over the garment, from the upper section toward the waist, showing the fabric and fit.
+
+6–8s — SLOW STOP + FABRIC:
+She gradually slows down and stops smoothly. Her free hand continues sliding toward the hip and upper thigh, lightly smoothing the outfit.
+
+8–10s — FINAL POSE:
+Standing still, she makes a subtle, slow hip adjustment to one side while gently smoothing the lower fabric. Finish naturally.
+
+CRITICAL:
+Walking MUST begin immediately at 0 seconds. The first TWO fabric pulls happen WHILE WALKING, not while standing still. Her legs must perform real alternating forward steps, physically moving through the bedroom.
+
+No walking in place, no backward steps, no early stopping, no aggressive pulling, no fast gestures, no cuts or transitions.
+
+REALISM:
+Natural walking rhythm, realistic fabric stretch and recovery, accurate anatomy, stable clothing details, subtle breathing and authentic smartphone motion.
+
+AVOID:
+Face reveal, outfit changes, camera zoom, robotic movement, body distortion, extra fingers, fabric melting, CGI, glitches, captions or watermarks.</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/video.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>NOME DO VÍDEO</h2>
+<p>Descrição do vídeo</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">COLE O PROMPT AQUI</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/video.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>NOME DO VÍDEO</h2>
+<p>Descrição do vídeo</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">COLE O PROMPT AQUI</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/video.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>NOME DO VÍDEO</h2>
+<p>Descrição do vídeo</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">COLE O PROMPT AQUI</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/video.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>NOME DO VÍDEO</h2>
+<p>Descrição do vídeo</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">COLE O PROMPT AQUI</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/video.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>NOME DO VÍDEO</h2>
+<p>Descrição do vídeo</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">COLE O PROMPT AQUI</textarea>
+</div>
+</article>
+
+<article class="card video">
+<div class="media">
+<video autoplay muted loop playsinline src="./videos/video.mp4"></video>
+</div>
+<div class="info">
+<span class="tag">VÍDEO</span>
+<h2>NOME DO VÍDEO</h2>
+<p>Descrição do vídeo</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">COLE O PROMPT AQUI</textarea>
+</div>
+</article>
+
+
+
+
+<!-- ADICIONE IMAGENS AQUI -->
+
+
+<article class="card imagem">
+<div class="media">
+<img src="./imagens/1.png">
+</div>
+<div class="info">
+<span class="tag">IMAGEM</span>
+<h2>Gerar Influencer</h2>
+<p>criar sua Influencer no chat GPT</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">gere uma imagem 9:16 de uma influencer 25 anos sorridente pele clara linda, com corpo tipico brasileiro, fundo branco desenhe com perfeição os detalhes da pele do rosto e detalhes miniciosos do corpo extremamente natural, colocando até imperfeiçoes sutis</textarea>
+</div>
+</article>
+
+<article class="card imagem">
+<div class="media">
+<img src="./imagens/2.jpg">
+</div>
+<div class="info">
+<span class="tag">IMAGEM</span>
+<h2>Remover roupas/textos</h2>
+<p>Limpa a cena removendo roupas e textos sobrepostos</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">Remove all clothing pieces, the model’s hands and arms, all text, captions, interface elements, search bar, play button, progress bar, timestamps and any other overlays from the image. Keep only the original environment: the white fluffy rug, the wicker basket, the green plant and the visible wooden floor. Preserve exactly the same top-down camera angle, framing, composition, lighting, colors, texture and image proportions. Naturally reconstruct the rug and background in the areas where the clothes, hands and text were removed, without visible marks, distortions or shadows from the deleted objects. Do not change, move, resize or add anything to the environment. The final image must look like the same scene photographed completely empty.</textarea>
+</div>
+</article>
+
+<article class="card imagem">
+<div class="media">
+<img src="./imagens/3.jpg">
+</div>
+<div class="info">
+<span class="tag">IMAGEM</span>
+<h2>Colocando a mão no ambiente</h2>
+<p>insere a mão em POV no anbiente de forma realista</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">Use Image 1 as the BASE scene.
+TASK:
+Add a pair of feminine hands into the scene, positioned naturally over the surface, matching the same top-down flat lay style and the same hand placement shown in the original composition.
+IMPORTANT RULES:
+• Preserve the environment from Image 1 exactly
+• Preserve the white fluffy rug exactly
+• Preserve the wicker basket exactly
+• Preserve the green leaf exactly
+• Preserve the visible wooden floor exactly
+• Preserve the camera angle exactly
+• Preserve the lighting exactly
+• Preserve the composition exactly
+• Preserve the perspective exactly
+• Do not modify the background in any way
+HAND DETAILS:
+• Add two feminine hands with fair/light skin tone
+• The hands must look elegant and natural
+• The nails must be painted bright red
+• Add subtle accessories, such as delicate bracelets
+• Add at least one ring
+• Add a small minimalist tattoo on one of the hands or wrist area
+• The tattoo should be subtle and aesthetic
+• The hands should look realistic and proportional
+HAND POSITION (CRITICAL):
+• The hands must appear in the same lower area of the image
+• One hand should be positioned on the lower left side
+• One hand should be positioned on the lower right side
+• Both hands should be slightly angled inward toward the center
+• Fingers should be naturally relaxed and slightly curved
+• The pose should feel like the person is about to arrange or present an item in the center
+• Keep the hand pose natural, balanced, and symmetrical
+• Show part of the forearms, entering from the bottom edges of the frame
+SCENE LOCK:
+• Do NOT add clothing
+• Do NOT add text
+• Do NOT add logos
+• Do NOT add watermarks
+• Do NOT add interface elements
+• Do NOT change the decor
+• Do NOT create a new environment
+• Do NOT stylize the image
+FINAL QUALITY:
+• Ultra photorealistic
+• Natural skin texture
+• Realistic red nails
+• Realistic jewelry details
+• Natural shadows
+• Natural integration with the scene
+• Looks like a real photograph
+• No AI artifacts</textarea>
+</div>
+</article>
+
+<article class="card imagem">
+<div class="media">
+<img src="./imagens/imagem.jpg">
+</div>
+<div class="info">
+<span class="tag">IMAGEM</span>
+<h2>NOME DA IMAGEM</h2>
+<p>Descrição da imagem</p>
+<div class="acoes">
+<button onclick="abrir(this)">👁 Ver prompt</button>
+<button onclick="copiarPrompt(this)">📋 Copiar prompt</button>
+</div>
+<textarea class="prompt">COLE O PROMPT AQUI</textarea>
+</div>
+</article>
+
+
+</main>
+
+<script>
+function abrir(b){
+let t=b.parentElement.parentElement.querySelector('.prompt');
+t.style.display=t.style.display==='block'?'none':'block';
+}
+
+function copiarPrompt(b){
+let t=b.parentElement.parentElement.querySelector('.prompt');
+navigator.clipboard.writeText(t.value);
+b.innerHTML="✅ Copiado";
+setTimeout(()=>b.innerHTML="📋 Copiar prompt",1500);
+}
+
+function filtrar(tipo){
+document.querySelectorAll('.card').forEach(c=>{
+if(tipo=="todos" || c.classList.contains(tipo))
+c.style.display="block";
+else
+c.style.display="none";
+});
+}
+
+function buscar(){
+let v=document.getElementById('busca').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(v)?"block":"none";
+});
+}
+</script>
+
 </body>
 </html>
-
-
